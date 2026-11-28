@@ -446,19 +446,19 @@ purchaseForm.addEventListener('submit', function (event) {
 })
 
 // ارسال فرم بیلر: عدد را ذخیره کن
-generalForm.addEventListener('submit', function (event) {
-    event.preventDefault()
+// generalForm.addEventListener('submit', function (event) {
+//     event.preventDefault()
 
-    let bilar = Number(setBilar.value)
+//     let bilar = Number(setBilar.value)
 
-    // اگر عدد صفر یا منفی است، چیزی ذخیره نکن
-    if (bilar <= 0) {
-        return
-    }
+//     // اگر عدد صفر یا منفی است، چیزی ذخیره نکن
+//     if (bilar <= 0) {
+//         return
+//     }
 
-    localStorage.setItem('bilar', bilar)
-    alert('ذخیره شد')
-})
+//     localStorage.setItem('bilar', bilar)
+//     alert('ذخیره شد')
+// })
 
 // ارسال فرم قیمت: قیمت تازه بساز و ذخیره کن
 priceForm.addEventListener('submit', function (event) {
