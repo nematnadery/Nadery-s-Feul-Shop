@@ -110,7 +110,7 @@ function renderCategories() {
         btn.className = 'btn-link-danger'
         btn.type = 'button'
         btn.textContent = 'حذف'
-                btn.addEventListener('click', function () {
+        btn.addEventListener('click', function () {
             // دسته‌ای که خرید دارد حذف نمی‌شود
             let hasPurchase = purchases.some(function (p) {
                 return p.categoryId === category.id
@@ -127,13 +127,7 @@ function renderCategories() {
             saveCategories()
             renderCategories()
         })
-        btn.addEventListener('click', function () {
-            categories = categories.filter(function (c) {
-                return c.id !== category.id     // همه را نگه دار، جز این یکی
-            })
-            saveCategories()                    // ذخیره
-            renderCategories()                  // جدول را دوباره بساز
-        })
+        
         tdDelete.appendChild(btn)
         // چسباندن ستون‌ها به ردیف و ردیف به جدول
         tr.append(tdName, tdGroup, tdDensity, tdDelete)
@@ -446,19 +440,19 @@ purchaseForm.addEventListener('submit', function (event) {
 })
 
 // ارسال فرم بیلر: عدد را ذخیره کن
-// generalForm.addEventListener('submit', function (event) {
-//     event.preventDefault()
+generalForm.addEventListener('submit', function (event) {
+    event.preventDefault()
 
-//     let bilar = Number(setBilar.value)
+    let bilar = Number(setBilar.value)
 
-//     // اگر عدد صفر یا منفی است، چیزی ذخیره نکن
-//     if (bilar <= 0) {
-//         return
-//     }
+    // اگر عدد صفر یا منفی است، چیزی ذخیره نکن
+    if (bilar <= 0) {
+        return
+    }
 
-//     localStorage.setItem('bilar', bilar)
-//     alert('ذخیره شد')
-// })
+    localStorage.setItem('bilar', bilar)
+    alert('ذخیره شد')
+})
 
 // ارسال فرم قیمت: قیمت تازه بساز و ذخیره کن
 priceForm.addEventListener('submit', function (event) {
