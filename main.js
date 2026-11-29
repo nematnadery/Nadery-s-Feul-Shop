@@ -104,7 +104,7 @@ function renderCategories() {
         let tdDensity = document.createElement('td')
         tdDensity.textContent = category.density
 
-        // ستون حذف (فعلاً فقط دکمه، کارش در ۳-۵ است)
+       //ستون حذف
         let tdDelete = document.createElement('td')
         let btn = document.createElement('button')
         btn.className = 'btn-link-danger'
@@ -127,7 +127,7 @@ function renderCategories() {
             saveCategories()
             renderCategories()
         })
-        
+
         tdDelete.appendChild(btn)
         // چسباندن ستون‌ها به ردیف و ردیف به جدول
         tr.append(tdName, tdGroup, tdDensity, tdDelete)
@@ -140,7 +140,6 @@ function renderCategories() {
     fillCategorySelect(prCategory)   // لیست دسته‌ها در فرم قیمت
     fillCategorySelect(pCategory)    // لیست دسته‌ها در فرم خرید
     renderPrices()                   // اسم دسته‌ها در جدول قیمت
-    updatePreview()                  // پیش‌نمایش را با دسته‌های تازه به‌روز کن
     updatePreview()                  // پیش‌نمایش را با دسته‌های تازه به‌روز کن
     renderStock()                    // ← خط تازه: دسته تازه یا حذف‌شده در کارت‌ها دیده شود
 }
