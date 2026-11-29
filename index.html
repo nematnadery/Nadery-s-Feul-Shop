@@ -102,8 +102,112 @@
         <h1 class="app__title" id="page-title">داشبورد</h1>
 
         <!-- صفحه‌ها: id هر کدام page- + اسم صفحه است. فقط یکی active دارد. -->
-        <section class="page active" id="page-dashboard"><p class="app__empty">صفحه «داشبورد» هنوز خالی است.</p></section>
-        <section class="page" id="page-sales"><p class="app__empty">صفحه «فروش» هنوز خالی است.</p></section>
+               <section class="page active" id="page-dashboard">
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat__label">فروش امروز</div>
+              <div class="stat__value" id="stat-sales-today">0</div>
+              <div class="stat__unit">افغانی</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">فروش این هفته (از شنبه)</div>
+              <div class="stat__value" id="stat-sales-week">0</div>
+              <div class="stat__unit">افغانی</div>
+            </div>
+          </div>
+        </section>
+        <section class="page" id="page-sales">
+
+          <!-- ثبت فروش -->
+          <div class="card">
+            <h2 class="card__title">ثبت فروش</h2>
+            <p class="card__hint">قیمت روز خودش پیشنهاد می‌شود. اگر امروز قیمت دیگری گرفتید، همان را بنویسید.</p>
+
+            <form class="form-grid form-grid--wide" id="sale-form" autocomplete="off">
+              <label class="field">
+                <span class="field__label">تاریخ</span>
+                <input class="field__input" type="date" id="s-date" required>
+              </label>
+
+              <label class="field">
+                <span class="field__label">دسته</span>
+                <select class="field__input field__input--text" id="s-category" required></select>
+              </label>
+
+              <label class="field">
+                <span class="field__label">مقدار (لیتر)</span>
+                <input class="field__input" type="number" id="s-liters" min="0" step="any" required>
+              </label>
+
+              <label class="field">
+                <span class="field__label">قیمت هر لیتر (افغانی)</span>
+                <input class="field__input" type="number" id="s-price" min="0" step="any" required>
+                <!-- جی‌اس اینجا قیمت روز را می‌نویسد، مثلاً «قیمت روز: ۹۵» -->
+                <span class="field__hint" id="s-price-hint"></span>
+              </label>
+
+              <!-- نوع فروش: فعلاً فقط «نقد». دو مورد دیگر در فازهای بعد فعال می‌شوند -->
+              <fieldset class="type-group">
+                <legend>نوع فروش</legend>
+                <div class="type-options">
+                  <label class="type-option">
+                    <input type="radio" name="sale-type" value="cash" checked>
+                    <span>نقد</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="sale-type" value="credit" disabled>
+                    <span>قرضه</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="sale-type" value="family" disabled>
+                    <span>مصرف خانوادگی</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- پیش‌نمایش زنده -->
+              <div class="preview">
+                <div class="preview__item">
+                  <span>مبلغ کل (افغانی)</span>
+                  <strong id="s-prev-total">—</strong>
+                </div>
+                <div class="preview__item">
+                  <span>موجودی این دسته (لیتر)</span>
+                  <strong id="s-prev-stock">—</strong>
+                </div>
+              </div>
+
+              <!-- پیام خطا: جی‌اس متن را می‌نویسد و hidden را برمی‌دارد -->
+              <div class="form-error" id="s-error" role="alert" hidden></div>
+
+              <button class="btn btn--inline" type="submit">ثبت فروش</button>
+            </form>
+          </div>
+
+          <!-- فهرست فروش‌ها -->
+          <div class="card">
+            <h2 class="card__title">فروش‌های ثبت‌شده</h2>
+            <p class="card__hint">فروش پاک نمی‌شود. اگر اشتباه بود، آن را باطل کنید و دلیلش را بنویسید.</p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>تاریخ</th><th>دسته</th><th>لیتر</th><th>قیمت هر لیتر</th>
+                    <th>مبلغ کل</th><th>نوع</th><th></th>
+                  </tr>
+                </thead>
+                <!-- جی‌اس برای هر فروش یک ردیف می‌سازد. ستون «نوع»:
+                     <td><span class="tag tag--cash">نقد</span></td>
+                     (برچسب‌های tag--credit و tag--family هم آماده‌اند)
+                     فروش باطل‌شده مثل خرید: کلاس is-void و برچسب tag--void -->
+                <tbody id="sale-body"></tbody>
+              </table>
+            </div>
+            <p class="empty" id="sale-empty">هنوز فروشی ثبت نشده.</p>
+          </div>
+
+        </section>
         <section class="page" id="page-purchases">
 
           <!-- ثبت خرید -->
@@ -188,7 +292,7 @@
           </div>
 
         </section>
-                <section class="page" id="page-stock">
+        <section class="page" id="page-stock">
           <!-- جی‌اس برای هر دسته یک کارت در stock-cards می‌سازد -->
           <div class="stock-grid" id="stock-cards"></div>
           <p class="empty" id="stock-cards-empty">هنوز دسته‌ای اضافه نشده.</p>
