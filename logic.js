@@ -49,3 +49,34 @@ function stockOf(categoryId, purchases) {
 
     return total
 }
+
+// مبلغ کل یک فروش (افغانی)
+// liters: مقدار فروش به لیتر
+// price: قیمت هر لیتر
+function saleTotal(liters, price) {
+    return liters * price
+}
+
+// قیمت روز یک دسته: آخرین قیمتی که تا آن تاریخ ثبت شده
+// prices: آرایه همه قیمت‌ها
+// categoryId: شناسه دسته
+// date: تاریخ به شکل '2026-11-21'
+// اگر قیمتی نبود، null برمی‌گرداند
+function currentPrice(prices, categoryId, date) {
+    // قیمت‌های همین دسته که تاریخشان از امروز جلوتر نیست
+    let valid = prices.filter(function (p) {
+        return p.categoryId === categoryId && p.date <= date
+    })
+
+    // اگر هیچ قیمتی نیست
+    if (valid.length === 0) {
+        return null
+    }
+
+    // تازه‌ترین بالا: اول تاریخ، اگر برابر بود شناسه
+    valid.sort(function (a, b) {
+        return b.date.localeCompare(a.date) || b.id - a.id
+    })
+
+    return valid[0].price
+}

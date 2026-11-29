@@ -1,0 +1,121 @@
+        <section class="page active" id="page-dashboard">
+
+          <!-- بالای صفحه: خلاصه امروز و تصویر مخزن‌ها -->
+          <div class="hero">
+            <div class="hero__text">
+              <h2 class="hero__title">امروز در دوکان</h2>
+              <p class="hero__date" id="today-label">—</p>
+              <p class="hero__line">موجودی کل: <strong id="hero-stock">0</strong> لیتر</p>
+            </div>
+
+            <!-- تصویر تزئینی: مخزن‌های ذخیره سوخت و یک قطره -->
+            <svg class="hero__art" viewBox="0 0 460 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ha-tank" x1="0" x2="1">
+                  <stop offset="0" stop-color="#1b4151"/>
+                  <stop offset=".55" stop-color="#2f6377"/>
+                  <stop offset="1" stop-color="#14303b"/>
+                </linearGradient>
+                <linearGradient id="ha-drop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffd27a"/>
+                  <stop offset=".5" stop-color="#f29a1f"/>
+                  <stop offset="1" stop-color="#c25f0e"/>
+                </linearGradient>
+              </defs>
+
+              <circle cx="30" cy="30" r="1.4" fill="#fff" opacity=".5"/>
+              <circle cx="96" cy="16" r="1.1" fill="#fff" opacity=".4"/>
+              <circle cx="240" cy="22" r="1.3" fill="#fff" opacity=".45"/>
+              <circle cx="330" cy="40" r="1" fill="#fff" opacity=".4"/>
+
+              <!-- زمین و لوله -->
+              <rect x="-2000" y="196" width="4460" height="40" fill="#0b171d"/>
+              <rect x="40" y="184" width="320" height="8" rx="3" fill="#3a6c7e"/>
+
+              <!-- مخزن ۱ -->
+              <path d="M50 80 A43 20 0 0 1 136 80 Z" fill="#2f6377"/>
+              <rect x="50" y="80" width="86" height="104" fill="url(#ha-tank)"/>
+              <rect x="50" y="112" width="86" height="3" fill="#0f1f27" opacity=".45"/>
+              <rect x="50" y="146" width="86" height="3" fill="#0f1f27" opacity=".45"/>
+              <rect x="62" y="86" width="6" height="94" rx="3" fill="#fff" opacity=".12"/>
+              <rect x="131" y="82" width="4" height="100" fill="#f29a1f" opacity=".5"/>
+
+              <!-- مخزن ۲ (بلندتر) -->
+              <path d="M160 46 A50 22 0 0 1 260 46 Z" fill="#2f6377"/>
+              <rect x="160" y="46" width="100" height="138" fill="url(#ha-tank)"/>
+              <rect x="160" y="84" width="100" height="3" fill="#0f1f27" opacity=".45"/>
+              <rect x="160" y="124" width="100" height="3" fill="#0f1f27" opacity=".45"/>
+              <rect x="173" y="52" width="7" height="128" rx="3.5" fill="#fff" opacity=".12"/>
+              <rect x="255" y="48" width="4" height="134" fill="#f29a1f" opacity=".55"/>
+              <line x1="268" y1="60" x2="268" y2="182" stroke="#9fb8c2" stroke-width="6" stroke-dasharray="1.5 8.5" opacity=".55"/>
+
+              <!-- مخزن ۳ -->
+              <path d="M284 102 A38 16 0 0 1 360 102 Z" fill="#2f6377"/>
+              <rect x="284" y="102" width="76" height="82" fill="url(#ha-tank)"/>
+              <rect x="284" y="134" width="76" height="3" fill="#0f1f27" opacity=".45"/>
+              <rect x="294" y="106" width="5" height="74" rx="2.5" fill="#fff" opacity=".12"/>
+              <rect x="355" y="104" width="4" height="78" fill="#f29a1f" opacity=".5"/>
+
+              <!-- قطره سوخت -->
+              <path d="M410 56 C410 56 376 104 376 136 a34 34 0 0 0 68 0 C444 104 410 56 410 56 Z" fill="url(#ha-drop)"/>
+              <ellipse cx="396" cy="138" rx="5" ry="15" fill="#fff" opacity=".28" transform="rotate(12 396 138)"/>
+            </svg>
+          </div>
+
+          <!-- آمار -->
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat__label">فروش امروز</div>
+              <div class="stat__value" id="stat-sales-today">0</div>
+              <div class="stat__unit">افغانی</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">فروش این هفته (از شنبه)</div>
+              <div class="stat__value" id="stat-sales-week">0</div>
+              <div class="stat__unit">افغانی</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">خرید این هفته</div>
+              <div class="stat__value" id="stat-purchases-week">0</div>
+              <div class="stat__unit">افغانی</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">موجودی کل</div>
+              <div class="stat__value" id="stat-stock-total">0</div>
+              <div class="stat__unit">لیتر</div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+
+            <!-- مخزن‌ها: جی‌اس برای هر دسته یک .vat در #vat-list می‌سازد. شکل هر کدام:
+                 <div class="vat vat--diesel">
+                   <div class="vat__glass"><div class="vat__fill" style="height: 62%"></div></div>
+                   <div class="vat__name">دیزل روسی</div>
+                   <div class="vat__liters">11,905</div>
+                 </div> -->
+            <div class="card">
+              <h2 class="card__title">مخزن‌ها</h2>
+              <p class="card__hint">ارتفاع هر مخزن نسبت موجودی به کل خریدهای همان دسته است.</p>
+              <div class="vat-list" id="vat-list"></div>
+              <p class="empty" id="vat-empty">هنوز دسته‌ای اضافه نشده.</p>
+            </div>
+
+            <!-- نمودار هفته: ۷ ستون از شنبه تا جمعه. جی‌اس ارتفاع .bar__fill را به درصد می‌دهد
+                 و مبلغ هر روز را در .bar__value می‌نویسد -->
+            <div class="card">
+              <h2 class="card__title">فروش هفته</h2>
+              <p class="card__hint">فروش هر روز از شنبه تا جمعه (افغانی).</p>
+              <div class="week" id="week-chart">
+                <div class="bar"><span class="bar__value" id="bar-val-0">0</span><div class="bar__track"><div class="bar__fill" id="bar-fill-0"></div></div><span class="bar__day">شنبه</span></div>
+                <div class="bar"><span class="bar__value" id="bar-val-1">0</span><div class="bar__track"><div class="bar__fill" id="bar-fill-1"></div></div><span class="bar__day">یکشنبه</span></div>
+                <div class="bar"><span class="bar__value" id="bar-val-2">0</span><div class="bar__track"><div class="bar__fill" id="bar-fill-2"></div></div><span class="bar__day">دوشنبه</span></div>
+                <div class="bar"><span class="bar__value" id="bar-val-3">0</span><div class="bar__track"><div class="bar__fill" id="bar-fill-3"></div></div><span class="bar__day">سه‌شنبه</span></div>
+                <div class="bar"><span class="bar__value" id="bar-val-4">0</span><div class="bar__track"><div class="bar__fill" id="bar-fill-4"></div></div><span class="bar__day">چهارشنبه</span></div>
+                <div class="bar"><span class="bar__value" id="bar-val-5">0</span><div class="bar__track"><div class="bar__fill" id="bar-fill-5"></div></div><span class="bar__day">پنجشنبه</span></div>
+                <div class="bar"><span class="bar__value" id="bar-val-6">0</span><div class="bar__track"><div class="bar__fill" id="bar-fill-6"></div></div><span class="bar__day">جمعه</span></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
