@@ -40,6 +40,13 @@ let purchaseEmpty = document.getElementById('purchase-empty')
 // کارت‌های موجودی
 let stockCards = document.getElementById('stock-cards')
 let stockCardsEmpty = document.getElementById('stock-cards-empty')
+// فرم فروش
+let saleForm = document.getElementById('sale-form')
+let sDate = document.getElementById('s-date')
+let sCategory = document.getElementById('s-category')
+let sLiters = document.getElementById('s-liters')
+let sPrice = document.getElementById('s-price')
+let sPriceHint = document.getElementById('s-price-hint')
 
 // ============================================================
 // ۲) داده‌ها
@@ -53,7 +60,8 @@ let prices = JSON.parse(localStorage.getItem('prices')) || []
 let purchases = JSON.parse(localStorage.getItem('purchases')) || []
 // اسم واحدها به فارسی (برای نمایش در جدول)
 let unitNames = { ton: 'تن', bilar: 'بیلر', liter: 'لیتر' }
-
+// تاریخ فرم فروش را امروز بگذار
+sDate.value = todayString()
 
 // ============================================================
 // ۳) تابع‌ها
@@ -139,6 +147,7 @@ function renderCategories() {
 
     fillCategorySelect(prCategory)   // لیست دسته‌ها در فرم قیمت
     fillCategorySelect(pCategory)    // لیست دسته‌ها در فرم خرید
+    fillCategorySelect(sCategory)    // ← خط تازه: لیست دسته‌ها در فرم فروش
     renderPrices()                   // اسم دسته‌ها در جدول قیمت
     updatePreview()                  // پیش‌نمایش را با دسته‌های تازه به‌روز کن
     renderStock()                    // ← خط تازه: دسته تازه یا حذف‌شده در کارت‌ها دیده شود
@@ -311,6 +320,7 @@ function renderPrices() {
     })
 
     priceEmpty.hidden = prices.length > 0
+    updateSalePrice()          
 }
 
 // پیش‌نمایش زنده: معادل لیتر و قیمت هر لیتر را حساب و نشان می‌دهد
@@ -338,6 +348,35 @@ function updatePreview() {
     // گرد‌کردن فقط برای نمایش است
     pPrevLiters.textContent = Math.round(liters)
     pPrevCost.textContent = cost.toFixed(2)
+}
+
+// تاریخ امروز به شکل 2026-12-01 (با ساعت خود کامپیوتر)
+function todayString() {
+    let d = new Date()
+    let month = String(d.getMonth() + 1).padStart(2, '0')   // ماه از صفر شروع می‌شود
+    let day = String(d.getDate()).padStart(2, '0')
+    return d.getFullYear() + '-' + month + '-' + day
+}
+
+// قیمت روز دسته انتخاب‌شده را در فرم فروش بگذار
+function updateSalePrice() {
+    // هنوز دسته‌ای نیست
+    if (sCategory.value === '') {
+        sPriceHint.textContent = ''
+        return
+    }
+
+    let price = currentPrice(prices, Number(sCategory.value), sDate.value)
+
+    // برای این دسته و تاریخ قیمتی ثبت نشده
+    if (price === null) {
+        sPrice.value = ''
+        sPriceHint.textContent = 'برای این دسته قیمتی ثبت نشده'
+        return
+    }
+
+    sPrice.value = price
+    sPriceHint.textContent = 'قیمت روز: ' + price
 }
 
 // ============================================================
@@ -436,6 +475,13 @@ purchaseForm.addEventListener('submit', function (event) {
     renderPurchases()
     purchaseForm.reset()
     updatePreview()             // reset رویداد input نمی‌دهد، پس پیش‌نمایش را دستی تازه کن
+})
+
+// با عوض‌شدن دسته یا تاریخ در فرم فروش، قیمت روز را تازه کن
+let saleInputs = [sCategory, sDate]
+
+saleInputs.forEach(function (el) {
+    el.addEventListener('change', updateSalePrice)
 })
 
 // ارسال فرم بیلر: عدد را ذخیره کن
