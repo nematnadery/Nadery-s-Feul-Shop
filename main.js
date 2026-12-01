@@ -47,6 +47,9 @@ let sCategory = document.getElementById('s-category')
 let sLiters = document.getElementById('s-liters')
 let sPrice = document.getElementById('s-price')
 let sPriceHint = document.getElementById('s-price-hint')
+let sPrevTotal = document.getElementById('s-prev-total')
+let sPrevStock = document.getElementById('s-prev-stock')
+let sError = document.getElementById('s-error')
 
 // ============================================================
 // ۲) داده‌ها
@@ -58,6 +61,7 @@ let categories = JSON.parse(localStorage.getItem('categories')) || []
 let prices = JSON.parse(localStorage.getItem('prices')) || []
 // آرایه خریدها: هر خرید یک شیء است
 let purchases = JSON.parse(localStorage.getItem('purchases')) || []
+let sales = JSON.parse(localStorage.getItem('sales')) || []
 // اسم واحدها به فارسی (برای نمایش در جدول)
 let unitNames = { ton: 'تن', bilar: 'بیلر', liter: 'لیتر' }
 // تاریخ فرم فروش را امروز بگذار
@@ -66,6 +70,29 @@ sDate.value = todayString()
 // ============================================================
 // ۳) تابع‌ها
 // ============================================================
+
+function saveSales() {
+    localStorage.setItem('sales', JSON.stringify(sales))
+}
+
+function showSaleError(text) {
+    sError.textContent = text
+    sError.hidden = false
+}
+
+function updateSalePreview() {
+    let liters = Number(sLiters.value)
+    let price = Number(sPrice.value)
+    let total = saleTotal(liters, price)
+    sPrevTotal.textContent = Math.round(total).toLocaleString('en-US')
+
+    if (sCategory.value === '') {
+        sPrevStock.textContent = '—'
+    } else {
+        let stock = stockOf(Number(sCategory.value), purchases, sales)
+        sPrevStock.textContent = (Math.round(stock) || 0).toLocaleString('en-US')
+    }
+}
 
 // یک صفحه را نشان بده (name اسم صفحه است، مثلاً 'sales')
 function showPage(name) {
@@ -360,29 +387,87 @@ function todayString() {
 
 // قیمت روز دسته انتخاب‌شده را در فرم فروش بگذار
 function updateSalePrice() {
-    // هنوز دسته‌ای نیست
+    let price = null
+
     if (sCategory.value === '') {
         sPriceHint.textContent = ''
-        return
+    } else {
+        price = currentPrice(prices, Number(sCategory.value), sDate.value)
+        if (price === null) {
+            sPriceHint.textContent = 'برای این دسته قیمتی ثبت نشده'
+        } else {
+            sPriceHint.textContent = 'قیمت روز: ' + price
+        }
     }
 
-    let price = currentPrice(prices, Number(sCategory.value), sDate.value)
-
-    // برای این دسته و تاریخ قیمتی ثبت نشده
     if (price === null) {
         sPrice.value = ''
-        sPriceHint.textContent = 'برای این دسته قیمتی ثبت نشده'
-        return
+    } else {
+        sPrice.value = price
     }
 
-    sPrice.value = price
-    sPriceHint.textContent = 'قیمت روز: ' + price
+    updateSalePreview()
 }
 
 // ============================================================
 // ۴) رویدادها
 // ============================================================
+let salePreviewInputs = [sCategory, sLiters, sPrice]
+salePreviewInputs.forEach(function (input) {
+    input.addEventListener('input', function () {
+        sError.hidden = true
+        updateSalePreview()
+    })
+})
 
+saleForm.addEventListener('submit', function (event) {
+    event.preventDefault()
+
+    let categoryId = Number(sCategory.value)
+    let liters = Number(sLiters.value)
+    let price = Number(sPrice.value)
+
+    if (sDate.value === '' || sCategory.value === '') {
+        showSaleError('تاریخ و دسته را انتخاب کن')
+        return
+    }
+    if (liters <= 0) {
+        showSaleError('مقدار لیتر باید بیشتر از صفر باشد')
+        return
+    }
+    if (price <= 0) {
+        showSaleError('قیمت این دسته ثبت نشده. اول در بخش قیمت‌ها قیمت بگذار')
+        return
+    }
+
+    let available = Math.round(stockOf(categoryId, purchases, sales))
+    if (liters > available) {
+        showSaleError('موجودی کافی نیست. موجودی این دسته: ' + available + ' لیتر')
+        return
+    }
+
+    let type = document.querySelector('input[name="sale-type"]:checked').value
+
+    let sale = {
+        id: Date.now(),
+        date: sDate.value,
+        categoryId: categoryId,
+        type: type,
+        liters: liters,
+        price: price,
+        total: saleTotal(liters, price),
+        voided: false
+    }
+
+    sales.push(sale)
+    saveSales()
+
+    sError.hidden = true
+    saleForm.reset()
+    sDate.value = todayString()
+    renderStock()
+    updateSalePrice()
+})
 // کلیک روی منو: صفحه را عوض کن و اسمش را ذخیره کن
 navItems.forEach(function (item) {
     item.addEventListener('click', function () {

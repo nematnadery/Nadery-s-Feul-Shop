@@ -36,18 +36,20 @@ function costPerLiter(totalPrice, liters) {
 // موجودی یک دسته (به لیتر): جمع لیتر خریدهای باطل‌نشده
 // categoryId: شناسه دسته
 // purchases: آرایه همه خریدها
-function stockOf(categoryId, purchases) {
-    // فقط خریدهای همین دسته که باطل نشده‌اند
-    let valid = purchases.filter(function (p) {
+function stockOf(categoryId, purchases, sales = []) {
+    let bought = purchases.filter(function (p) {
         return p.categoryId === categoryId && !p.voided
-    })
-
-    // جمع لیترها
-    let total = valid.reduce(function (sum, p) {
+    }).reduce(function (sum, p) {
         return sum + p.liters
     }, 0)
 
-    return total
+    let sold = sales.filter(function (s) {
+        return s.categoryId === categoryId && !s.voided
+    }).reduce(function (sum, s) {
+        return sum + s.liters
+    }, 0)
+
+    return bought - sold
 }
 
 // مبلغ کل یک فروش (افغانی)

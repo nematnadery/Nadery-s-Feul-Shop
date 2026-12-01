@@ -35,11 +35,28 @@
       { categoryId: 1, liters: 9999, voided: true },
       { categoryId: 2, liters: 300, voided: false }
     ]
+    let t53Purchases = [
+      { categoryId: 1, liters: 1000, voided: false },
+      { categoryId: 1, liters: 500, voided: false },
+      { categoryId: 1, liters: 9999, voided: true },
+      { categoryId: 2, liters: 300, voided: false }
+    ]
+    let t53Sales = [ 
+      { categoryId: 1, liters: 400, voided: false },
+      { categoryId: 1, liters: 5000, voided: true },
+      { categoryId: 2, liters: 100, voided: false }
+   ]
+
+    check('stockOf با فروش', stockOf(1, t53Purchases, t53Sales), 1100)
+    check('فروش باطل‌شده حساب نمی‌شود', stockOf(1, t53Purchases, [{ categoryId: 1, liters: 5000, voided: true }]), 1500)
+    check('دسته بدون خرید', stockOf(3, t53Purchases, t53Sales), 0)
+    check('دستهٔ دوم', stockOf(2, t53Purchases, t53Sales), 200)
+    check('بدون آرگومان فروش', stockOf(1, t53Purchases), 1500)
     check('جمع خریدهای یک دسته', stockOf(1, sample), 1500)
     check('خرید باطل‌شده حساب نمی‌شود', stockOf(2, sample), 300)
     check('دسته بدون خرید', stockOf(3, sample), 0)
     check('آرایه خالی', stockOf(1, []), 0)
-
+    
     // toLiters(واحد، مقدار، ثقلت، ظرفیت بیلر)
     check('لیتر همان لیتر است', toLiters('liter', 500, 0.84, 200), 500)
     check('بیلر ضربدر ظرفیت', toLiters('bilar', 3, 0.84, 200), 600)
